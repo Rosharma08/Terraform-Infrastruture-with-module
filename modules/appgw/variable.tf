@@ -1,0 +1,2 @@
+variable "appgws" {}
+variable "vms" {}
