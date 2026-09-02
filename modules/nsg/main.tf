@@ -18,7 +18,9 @@ resource "azurerm_network_security_rule" "rule" {
   source_address_prefix      = each.value.source_address_prefix
   destination_address_prefix = each.value.destination_address_prefix
 
-  resource_group_name = "dev-rg"
+  resource_group_name = var.nsgs[each.value.nsg_name].resource_group_name
 
-  network_security_group_name = each.value.nsg_name
+  network_security_group_name = azurerm_network_security_group.nsg[
+    each.value.nsg_name
+  ].name
 }
